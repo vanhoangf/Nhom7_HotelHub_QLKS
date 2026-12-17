@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DatPhongList>
+  <DatPhong MaDatPhong="DP001" MaKH="KH001" MaPhong="P201" NgayNhan="2026-11-15T14:00:00" NgayTra="2026-11-17T12:00:00" SoNguoi="2" TrangThai="Đã trả phòng" />
+  <DatPhong MaDatPhong="DP002" MaKH="KH002" MaPhong="P101" NgayNhan="2026-11-18T14:00:00" NgayTra="2026-11-20T12:00:00" SoNguoi="2" TrangThai="Đã đặt" />
+  <DatPhong MaDatPhong="DP003" MaKH="KH003" MaPhong="P301" NgayNhan="2026-11-21T14:00:00" NgayTra="2026-11-24T12:00:00" SoNguoi="3" TrangThai="Đã đặt" />
+  <DatPhong MaDatPhong="DP004" MaKH="KH004" MaPhong="P102" NgayNhan="2026-11-25T14:00:00" NgayTra="2026-11-27T12:00:00" SoNguoi="1" TrangThai="Đã đặt" />
+</DatPhongList>

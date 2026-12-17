@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+wwwroot/generated/*.html
+!wwwroot/generated/.gitkeep

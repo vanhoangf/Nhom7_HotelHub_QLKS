@@ -1,0 +1,27 @@
+@model CustomerXmlModel
+
+@{
+    ViewData["Title"] = "Thêm khách hàng";
+}
+
+<div class="page-header">
+
+    <div>
+
+        <span class="page-kicker">
+            KHÁCH HÀNG XML
+        </span>
+
+        <h1>Thêm khách hàng</h1>
+
+        <p>
+            Tạo node khách hàng mới
+            trong file khachhang.xml.
+        </p>
+
+    </div>
+
+</div>
+
+<partial name="_CustomerForm"
+         model="Model" />

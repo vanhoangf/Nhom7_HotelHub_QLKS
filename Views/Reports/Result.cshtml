@@ -1,0 +1,144 @@
+@model ReportResultViewModel
+
+@{
+    ViewData["Title"] = "Kết quả báo cáo";
+}
+
+<div class="page-header">
+
+    <div>
+
+        <span class="page-kicker">
+            REPORT RESULT
+        </span>
+
+        <h1>Kết quả tạo báo cáo</h1>
+
+        <p>
+            Thông tin file XML và HTML
+            vừa được hệ thống tạo.
+        </p>
+
+    </div>
+
+</div>
+
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-danger">
+
+        <span class="alert-icon">
+            !
+        </span>
+
+        <div>
+
+            <strong>
+                Không thể tạo báo cáo
+            </strong>
+
+            <p>@Model.Error</p>
+
+        </div>
+
+    </div>
+}
+else
+{
+    <div class="result-success-card">
+
+        <div class="success-check">
+            ✓
+        </div>
+
+        <div class="result-success-header">
+
+            <span class="section-kicker">
+                HOÀN THÀNH
+            </span>
+
+            <h2>
+                Báo cáo đã được tạo thành công
+            </h2>
+
+            <p>
+                XML đã được sinh và chuyển đổi
+                sang HTML bằng XSLT.
+            </p>
+
+        </div>
+
+
+        <div class="result-info-grid">
+
+            <div class="result-info">
+
+                <span>
+                    🏨
+                </span>
+
+                <small>
+                    Số phòng có dữ liệu
+                </small>
+
+                <strong>
+                    @Model.RoomCount
+                </strong>
+
+            </div>
+
+
+            <div class="result-info">
+
+                <span>
+                    📄
+                </span>
+
+                <small>
+                    File XML
+                </small>
+
+                <code>
+                    @Model.XmlFile
+                </code>
+
+            </div>
+
+
+            <div class="result-info">
+
+                <span>
+                    🌐
+                </span>
+
+                <small>
+                    File HTML
+                </small>
+
+                <strong>
+                    Đã tạo
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-actions">
+
+            <a class="btn btn-primary"
+               href="@Model.HtmlFile"
+               target="_blank">
+                🌐 Mở báo cáo HTML
+            </a>
+
+            <a class="btn btn-light"
+               asp-action="Index">
+                ← Quay lại
+            </a>
+
+        </div>
+
+    </div>
+}

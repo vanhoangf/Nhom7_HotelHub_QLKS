@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DichVuSync>
+  <DichVu MaDV="DV01" TenDV="Ăn sáng" DonGia="110000.00" DonViTinh="Suất" TrangThai="Đang cung cấp" />
+  <DichVu MaDV="DV02" TenDV="Giặt ủi" DonGia="160000.00" DonViTinh="Lần" TrangThai="Đang cung cấp" />
+  <DichVu MaDV="DV03" TenDV="Đưa đón sân bay" DonGia="320000.00" DonViTinh="Chuyến" TrangThai="Đang cung cấp" />
+  <DichVu MaDV="DV06" TenDV="Thuê xe máy" DonGia="200000.00" DonViTinh="Ngày" TrangThai="Đang cung cấp" />
+  <DichVu MaDV="DV07" TenDV="Buffet tối" DonGia="350000.00" DonViTinh="Suất" TrangThai="Đang cung cấp" />
+</DichVuSync>

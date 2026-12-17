@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ChiTietDichVuList>
+  <ChiTiet MaDatPhong="DP001" MaDV="DV01" SoLuong="2" DonGia="100000" NgaySuDung="2026-11-16T07:00:00" />
+  <ChiTiet MaDatPhong="DP001" MaDV="DV02" SoLuong="1" DonGia="150000" NgaySuDung="2026-11-16T09:00:00" />
+  <ChiTiet MaDatPhong="DP001" MaDV="DV04" SoLuong="2" DonGia="120000" NgaySuDung="2026-11-16T20:00:00" />
+  <ChiTiet MaDatPhong="DP002" MaDV="DV01" SoLuong="2" DonGia="100000" NgaySuDung="2026-11-19T07:00:00" />
+  <ChiTiet MaDatPhong="DP003" MaDV="DV03" SoLuong="1" DonGia="300000" NgaySuDung="2026-11-21T10:00:00" />
+  <ChiTiet MaDatPhong="DP003" MaDV="DV05" SoLuong="2" DonGia="500000" NgaySuDung="2026-11-22T16:00:00" />
+</ChiTietDichVuList>

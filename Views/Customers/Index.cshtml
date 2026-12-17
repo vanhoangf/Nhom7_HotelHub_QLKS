@@ -1,0 +1,122 @@
+@model List<CustomerXmlModel>
+
+@{
+    ViewData["Title"] = "Khách hàng XML";
+    var isAdmin = string.Equals(Context.Session.GetString("Role"), AppRoles.Admin, StringComparison.OrdinalIgnoreCase);
+}
+
+<div class="page-header">
+    <div>
+        <h1>Quản lý khách hàng</h1>
+        <p>
+            Thêm, sửa, tìm kiếm khách hàng trực tiếp trên file XML.
+            @if (!isAdmin)
+            {
+                <span> Lễ tân không có quyền xóa khách hàng.</span>
+            }
+        </p>
+    </div>
+
+    <a class="btn btn-primary"
+       asp-action="Create">
+        + Thêm khách hàng
+    </a>
+</div>
+
+<div class="filter-panel">
+    <form method="get" class="filter-form">
+        <div class="field filter-grow">
+            <label>Tìm mã hoặc họ tên</label>
+            <input name="q"
+                   value="@ViewBag.Query"
+                   placeholder="Ví dụ: KH001 hoặc Nguyễn Văn..." />
+        </div>
+
+        <div class="filter-actions">
+            <button class="btn btn-primary">🔎 Tìm kiếm</button>
+            <a class="btn btn-light" asp-action="Index">Làm mới</a>
+        </div>
+    </form>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <div>
+            <h2>Danh sách khách hàng</h2>
+            <p>
+                Tổng cộng <strong>@Model.Count</strong> khách hàng ·
+                Quyền hiện tại: <strong>@AppRoles.DisplayName(Context.Session.GetString("Role"))</strong>
+            </p>
+        </div>
+
+        <span class="data-source-badge">📄 khachhang.xml</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã KH</th>
+                    <th>Họ tên</th>
+                    <th>Số điện thoại</th>
+                    <th>Email</th>
+                    <th>CCCD</th>
+                    <th>Địa chỉ</th>
+                    <th class="text-right">Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <span>👥</span>
+                                <strong>Chưa có dữ liệu khách hàng</strong>
+                                <p>Hãy thêm khách hàng đầu tiên.</p>
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td><span class="code-badge">@x.MaKH</span></td>
+                        <td><strong>@x.HoTen</strong></td>
+                        <td>@x.SDT</td>
+                        <td>@x.Email</td>
+                        <td>@x.CCCD</td>
+                        <td>@x.DiaChi</td>
+                        <td>
+                            <div class="table-actions">
+                                <a class="btn btn-small btn-light"
+                                   asp-action="Edit"
+                                   asp-route-id="@x.MaKH">
+                                    ✏️ Sửa
+                                </a>
+
+                                @if (isAdmin)
+                                {
+                                    <form method="post"
+                                          asp-action="Delete"
+                                          asp-route-id="@x.MaKH">
+                                        <button class="btn btn-small btn-danger"
+                                                data-confirm="Xóa khách hàng @x.MaKH?">
+                                            🗑 Xóa
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="permission-label">Chỉ Admin được xóa</span>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

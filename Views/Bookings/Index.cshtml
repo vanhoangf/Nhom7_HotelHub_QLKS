@@ -1,0 +1,174 @@
+@model List<BookingSummaryViewModel>
+
+@{
+    ViewData["Title"] = "Đặt phòng XML";
+}
+
+<div class="page-header">
+
+    <div>
+        <h1>Tra cứu đặt phòng</h1>
+
+        <p>
+            JOIN dữ liệu từ khachhang.xml,
+            phong.xml, datphong.xml,
+            chitietdichvu.xml và dichvu.xml.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="table-card">
+
+    <div class="table-card-header">
+
+        <div>
+
+            <h2>Danh sách đặt phòng</h2>
+
+            <p>
+                Tổng cộng
+                <strong>@Model.Count</strong>
+                phiếu đặt phòng
+            </p>
+
+        </div>
+
+        <span class="data-source-badge">
+            🔗 LINQ JOIN
+        </span>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="data-table">
+
+            <thead>
+
+                <tr>
+                    <th>Mã đặt</th>
+                    <th>Khách hàng</th>
+                    <th>Phòng</th>
+                    <th>Ngày nhận</th>
+                    <th>Ngày trả</th>
+                    <th>Trạng thái</th>
+                    <th>Chi tiết</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var x in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <span class="code-badge">
+                                @x.MaDatPhong
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <strong>
+                                @x.TenKhachHang
+                            </strong>
+
+                            <span class="table-subtext">
+                                @x.MaKH
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+                                @x.TenPhong
+                            </strong>
+
+                            <span class="table-subtext">
+                                @x.MaPhong
+                            </span>
+
+                        </td>
+
+                        <td>
+                            @x.NgayNhan.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>
+                            @x.NgayTra.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>
+                            <span class="status-badge">
+                                @x.TrangThai
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <a class="btn btn-small btn-primary"
+                               asp-action="Detail"
+                               asp-route-id="@x.MaDatPhong">
+                                Xem →
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<div class="customer-aggregate-card">
+
+    <div class="aggregate-icon">
+        📊
+    </div>
+
+    <div class="aggregate-content">
+
+        <span class="section-kicker">
+            GROUP BY + SUM
+        </span>
+
+        <h2>
+            Tổng hợp dịch vụ theo khách hàng
+        </h2>
+
+        <p>
+            Nhập mã khách hàng để tính tổng
+            các dịch vụ đã sử dụng.
+        </p>
+
+
+        <form asp-action="ByCustomer"
+              method="get"
+              class="aggregate-form">
+
+            <input name="customerCode"
+                   placeholder="Ví dụ: KH001"
+                   autocomplete="off" />
+
+            <button class="btn btn-primary">
+                Tổng hợp
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

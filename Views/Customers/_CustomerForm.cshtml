@@ -1,0 +1,163 @@
+@model CustomerXmlModel
+
+@{
+    var isEdit =
+        ViewContext.RouteData.Values["action"]?.ToString()
+        == "Edit";
+}
+
+<form method="post"
+      class="editor-card">
+
+    <div class="editor-header">
+
+        <div class="editor-icon">
+            👤
+        </div>
+
+        <div>
+
+            <h2>
+                @(isEdit
+                    ? "Thông tin khách hàng"
+                    : "Khách hàng mới")
+            </h2>
+
+            <p>
+                Vui lòng nhập đầy đủ thông tin bên dưới.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div asp-validation-summary="ModelOnly"
+         class="validation-summary">
+    </div>
+
+
+    <div class="form-grid">
+
+        <div class="field">
+
+            <label asp-for="MaKH">
+                Mã khách hàng
+            </label>
+
+            @if (isEdit)
+            {
+                <input asp-for="MaKH"
+                       readonly
+                       class="readonly-input" />
+            }
+            else
+            {
+                <input asp-for="MaKH"
+                       placeholder="Ví dụ: KH005" />
+            }
+
+            <span asp-validation-for="MaKH"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field">
+
+            <label asp-for="HoTen">
+                Họ và tên
+            </label>
+
+            <input asp-for="HoTen"
+                   placeholder="Nhập họ và tên" />
+
+            <span asp-validation-for="HoTen"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field">
+
+            <label asp-for="SDT">
+                Số điện thoại
+            </label>
+
+            <input asp-for="SDT"
+                   placeholder="0901234567" />
+
+            <span asp-validation-for="SDT"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field">
+
+            <label asp-for="Email">
+                Email
+            </label>
+
+            <input asp-for="Email"
+                   placeholder="example@gmail.com" />
+
+            <span asp-validation-for="Email"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field">
+
+            <label asp-for="CCCD">
+                CCCD
+            </label>
+
+            <input asp-for="CCCD"
+                   placeholder="Nhập số CCCD" />
+
+            <span asp-validation-for="CCCD"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field">
+
+            <label asp-for="DiaChi">
+                Địa chỉ
+            </label>
+
+            <input asp-for="DiaChi"
+                   placeholder="Nhập địa chỉ" />
+
+            <span asp-validation-for="DiaChi"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-footer">
+
+        <a class="btn btn-light"
+           asp-action="Index">
+            ← Quay lại
+        </a>
+
+        <button type="submit"
+                class="btn btn-primary">
+            💾 Lưu dữ liệu
+        </button>
+
+    </div>
+
+</form>

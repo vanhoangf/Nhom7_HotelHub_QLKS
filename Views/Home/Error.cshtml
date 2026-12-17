@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Lỗi";
+}
+
+<div class="error-page">
+
+    <div class="error-icon">
+        !
+    </div>
+
+    <span class="page-kicker">
+        SYSTEM ERROR
+    </span>
+
+    <h1>Đã xảy ra lỗi</h1>
+
+    <p>
+        Hệ thống không thể hoàn thành yêu cầu.
+        Vui lòng kiểm tra kết nối cơ sở dữ liệu
+        hoặc thử lại.
+    </p>
+
+    <div class="error-actions">
+
+        <a class="btn btn-primary"
+           asp-controller="Home"
+           asp-action="Index">
+            🏠 Về Dashboard
+        </a>
+
+        <button class="btn btn-light"
+                type="button"
+                onclick="history.back()">
+            ← Quay lại
+        </button>
+
+    </div>
+
+</div>

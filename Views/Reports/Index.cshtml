@@ -1,0 +1,161 @@
+@{
+    ViewData["Title"] = "Báo cáo XSLT";
+}
+
+<div class="page-header">
+
+    <div>
+        <h1>Báo cáo doanh thu phòng</h1>
+
+        <p>
+            SQL Server → LINQ to XML →
+            XSLT → Báo cáo HTML.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="report-main-card">
+
+    <div class="report-card-header">
+
+        <div>
+
+            <span class="section-kicker">
+                REPORT PIPELINE
+            </span>
+
+            <h2>
+                Luồng tạo báo cáo
+            </h2>
+
+            <p>
+                Hệ thống truy vấn dữ liệu SQL Server,
+                sinh XML và dùng XSLT để tạo HTML.
+            </p>
+
+        </div>
+
+        <div class="report-icon">
+            📊
+        </div>
+
+    </div>
+
+
+    <div class="process-flow">
+
+        <div class="process-node">
+
+            <span class="process-number">
+                01
+            </span>
+
+            <span class="process-icon">
+                🗄️
+            </span>
+
+            <strong>
+                HotelHubDB
+            </strong>
+
+            <small>
+                SQL Server
+            </small>
+
+        </div>
+
+
+        <div class="process-arrow">
+            →
+        </div>
+
+
+        <div class="process-node cream">
+
+            <span class="process-number">
+                02
+            </span>
+
+            <span class="process-icon">
+                📄
+            </span>
+
+            <strong>
+                BaoCaoPhong.xml
+            </strong>
+
+            <small>
+                LINQ to XML
+            </small>
+
+        </div>
+
+
+        <div class="process-arrow">
+            →
+        </div>
+
+
+        <div class="process-node">
+
+            <span class="process-number">
+                03
+            </span>
+
+            <span class="process-icon">
+                🎨
+            </span>
+
+            <strong>
+                BaoCaoTemplate.xslt
+            </strong>
+
+            <small>
+                XslCompiledTransform
+            </small>
+
+        </div>
+
+
+        <div class="process-arrow">
+            →
+        </div>
+
+
+        <div class="process-node cream">
+
+            <span class="process-number">
+                04
+            </span>
+
+            <span class="process-icon">
+                🌐
+            </span>
+
+            <strong>
+                HTML
+            </strong>
+
+            <small>
+                Báo cáo cuối cùng
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <form method="post"
+          asp-action="Generate"
+          class="report-action">
+
+        <button class="btn btn-primary btn-large">
+            📊 Tạo báo cáo XML + HTML
+        </button>
+
+    </form>
+
+</div>

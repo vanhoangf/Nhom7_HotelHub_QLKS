@@ -1,0 +1,222 @@
+@model BookingDetailViewModel
+
+@{
+    ViewData["Title"] = "Chi tiết đặt phòng";
+}
+
+<div class="page-header">
+
+    <div>
+
+        <span class="page-kicker">
+            MASTER–DETAIL
+        </span>
+
+        <h1>
+            Đặt phòng
+            <span class="orange-text">
+                @Model.MaDatPhong
+            </span>
+        </h1>
+
+        <p>
+            Chi tiết khách hàng, phòng,
+            dịch vụ và tổng chi phí.
+        </p>
+
+    </div>
+
+    <a class="btn btn-light"
+       asp-action="Index">
+        ← Quay lại
+    </a>
+
+</div>
+
+
+<div class="booking-summary-grid">
+
+    <div class="summary-card">
+
+        <span class="summary-icon">
+            👤
+        </span>
+
+        <div>
+            <span class="summary-label">
+                Khách hàng
+            </span>
+
+            <strong>
+                @Model.TenKhachHang
+            </strong>
+
+            <span class="summary-code">
+                @Model.MaKH
+            </span>
+        </div>
+
+    </div>
+
+
+    <div class="summary-card cream">
+
+        <span class="summary-icon">
+            🛏️
+        </span>
+
+        <div>
+            <span class="summary-label">
+                Phòng
+            </span>
+
+            <strong>
+                @Model.TenPhong
+            </strong>
+
+            <span class="summary-code">
+                @Model.MaPhong
+            </span>
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <span class="summary-icon">
+            📅
+        </span>
+
+        <div>
+            <span class="summary-label">
+                Thời gian lưu trú
+            </span>
+
+            <strong>
+                @Model.SoDem đêm
+            </strong>
+
+            <span class="summary-code">
+                @Model.NgayNhan.ToString("dd/MM/yyyy")
+                →
+                @Model.NgayTra.ToString("dd/MM/yyyy")
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="table-card">
+
+    <div class="table-card-header">
+
+        <div>
+
+            <h2>Dịch vụ đã sử dụng</h2>
+
+            <p>
+                Danh sách chi tiết dịch vụ
+                thuộc phiếu đặt phòng.
+            </p>
+
+        </div>
+
+        <span class="data-source-badge">
+            🛎️ @Model.DichVu.Count dịch vụ
+        </span>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="data-table">
+
+            <thead>
+
+                <tr>
+                    <th>Mã DV</th>
+                    <th>Tên dịch vụ</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var x in Model.DichVu)
+                {
+                    <tr>
+
+                        <td>
+                            <span class="code-badge">
+                                @x.MaDV
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>@x.TenDV</strong>
+                        </td>
+
+                        <td>@x.SoLuong</td>
+
+                        <td class="money">
+                            @x.DonGia.ToString("N0") đ
+                        </td>
+
+                        <td class="money strong-money">
+                            @x.ThanhTien.ToString("N0") đ
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<div class="booking-total-panel">
+
+    <div>
+
+        <span>Tiền phòng</span>
+
+        <strong>
+            @Model.TienPhong.ToString("N0") đ
+        </strong>
+
+    </div>
+
+
+    <div>
+
+        <span>Tiền dịch vụ</span>
+
+        <strong>
+            @Model.TienDichVu.ToString("N0") đ
+        </strong>
+
+    </div>
+
+
+    <div class="grand-total">
+
+        <span>Tổng cộng</span>
+
+        <strong>
+            @Model.TongTien.ToString("N0") đ
+        </strong>
+
+    </div>
+
+</div>

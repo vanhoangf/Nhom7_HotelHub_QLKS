@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<KhachHang>
+  <Khach MaKH="KH001" HoTen="Nguyễn Văn An" SDT="0901234567" Email="an@gmail.com" CCCD="048204001001" DiaChi="Đà Nẵng" />
+  <Khach MaKH="KH002" HoTen="Trần Thị Bình" SDT="0912345678" Email="binh@gmail.com" CCCD="048204001002" DiaChi="Quảng Nam" />
+  <Khach MaKH="KH003" HoTen="Lê Minh Cường" SDT="0934567890" Email="cuong@gmail.com" CCCD="048204001003" DiaChi="Huế" />
+  <Khach MaKH="KH004" HoTen="Phạm Ngọc Dung" SDT="0987654321" Email="dung@gmail.com" CCCD="048204001004" DiaChi="Quảng Ngãi" />
+</KhachHang>

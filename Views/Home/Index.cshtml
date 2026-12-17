@@ -1,0 +1,162 @@
+@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    var role = Context.Session.GetString("Role");
+    var isAdmin = string.Equals(role, AppRoles.Admin, StringComparison.OrdinalIgnoreCase);
+}
+
+<section class="hero-banner">
+    <div class="hero-content">
+        <span class="hero-label">🏨 HOTELHUB MANAGEMENT</span>
+        <h1>Tổng quan hệ thống</h1>
+        <p>
+            Xin chào <strong>@Context.Session.GetString("FullName")</strong> ·
+            Vai trò: <strong>@AppRoles.DisplayName(role)</strong>.
+        </p>
+    </div>
+
+    <div class="hero-decoration">XML</div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.DatabaseError))
+{
+    <div class="alert alert-danger">
+        <span class="alert-icon">!</span>
+        <div>
+            <strong>Không thể kết nối SQL Server</strong>
+            <p>@Model.DatabaseError</p>
+        </div>
+    </div>
+}
+
+<div class="section-heading">
+    <div>
+        <span class="section-kicker">THỐNG KÊ NHANH</span>
+        <h2>Tình hình hiện tại</h2>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-body">
+            <strong>@Model.Customers</strong>
+            <span>Khách hàng</span>
+        </div>
+    </div>
+
+    <div class="stat-card cream">
+        <div class="stat-icon">🛏️</div>
+        <div class="stat-body">
+            <strong>@Model.Rooms</strong>
+            <span>Phòng khách sạn</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🛎️</div>
+        <div class="stat-body">
+            <strong>@Model.Services</strong>
+            <span>Dịch vụ</span>
+        </div>
+    </div>
+
+    <div class="stat-card cream">
+        <div class="stat-icon">📅</div>
+        <div class="stat-body">
+            <strong>@Model.Bookings</strong>
+            <span>Đặt phòng</span>
+        </div>
+    </div>
+</div>
+
+<div class="section-heading">
+    <div>
+        <span class="section-kicker">CHỨC NĂNG</span>
+        <h2>@(isAdmin ? "Toàn bộ chức năng quản trị" : "Chức năng dành cho lễ tân")</h2>
+    </div>
+</div>
+
+<div class="feature-grid">
+    <a class="feature-card"
+       asp-controller="Customers"
+       asp-action="Index">
+        <div class="feature-icon">👤</div>
+        <h3>Khách hàng XML</h3>
+        <p>
+            Xem, thêm và cập nhật khách hàng bằng XmlDocument.
+            @(isAdmin ? "Admin có thêm quyền xóa." : "Lễ tân không được xóa khách hàng.")
+        </p>
+        <span class="feature-link">Mở chức năng →</span>
+    </a>
+
+    <a class="feature-card cream"
+       asp-controller="Rooms"
+       asp-action="Index">
+        <div class="feature-icon">🏨</div>
+        <h3>Phòng XML</h3>
+        <p>
+            @(isAdmin
+                ? "XDocument CRUD, tìm kiếm, lọc và sắp xếp phòng."
+                : "Tra cứu, tìm kiếm, lọc và duyệt thông tin phòng.")
+        </p>
+        <span class="feature-link">Mở chức năng →</span>
+    </a>
+
+    <a class="feature-card"
+       asp-controller="Bookings"
+       asp-action="Index">
+        <div class="feature-icon">📋</div>
+        <h3>LINQ Master–Detail</h3>
+        <p>JOIN dữ liệu đặt phòng từ nhiều tài liệu XML.</p>
+        <span class="feature-link">Mở chức năng →</span>
+    </a>
+
+    <a class="feature-card cream"
+       asp-controller="Search"
+       asp-action="Index">
+        <div class="feature-icon">🔎</div>
+        <h3>Live Search AJAX</h3>
+        <p>Tìm kiếm khách hàng, phòng và dịch vụ tức thời.</p>
+        <span class="feature-link">Mở chức năng →</span>
+    </a>
+
+    @if (isAdmin)
+    {
+        <a class="feature-card"
+           asp-controller="XmlCenter"
+           asp-action="Index">
+            <div class="feature-icon">🔄</div>
+            <h3>XML Center</h3>
+            <p>SQL ⇄ XML, HTML Export và MySQL Sync.</p>
+            <span class="feature-link">Mở chức năng →</span>
+        </a>
+
+        <a class="feature-card cream"
+           asp-controller="Reports"
+           asp-action="Index">
+            <div class="feature-icon">📊</div>
+            <h3>Báo cáo XSLT</h3>
+            <p>Chuyển dữ liệu XML thành báo cáo HTML bằng XSLT.</p>
+            <span class="feature-link">Mở chức năng →</span>
+        </a>
+    }
+</div>
+
+<div class="info-strip">
+    <span class="info-strip-icon">💡</span>
+    <div>
+        <strong>Phân quyền đang hoạt động</strong>
+        <span>
+            @if (isAdmin)
+            {
+                @:Bạn đang dùng tài khoản Quản trị viên: có toàn quyền với toàn bộ chức năng của HotelHub XML.
+            }
+            else
+            {
+                @:Lễ tân được thao tác nghiệp vụ hằng ngày; các chức năng quản trị dữ liệu, báo cáo và thay đổi cấu trúc phòng được giới hạn.
+            }
+        </span>
+    </div>
+</div>

@@ -1,0 +1,221 @@
+@{
+    ViewData["Title"] = "Live Search";
+}
+
+<div class="page-header">
+
+    <div>
+        <h1>Live Search XML</h1>
+
+        <p>
+            Tìm khách hàng, phòng và dịch vụ
+            ngay khi nhập dữ liệu.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="live-search-card">
+
+    <div class="search-decoration">
+        🔎
+    </div>
+
+    <div class="live-search-header">
+
+        <span class="section-kicker">
+            REAL-TIME SEARCH
+        </span>
+
+        <h2>
+            Bạn muốn tìm gì?
+        </h2>
+
+        <p>
+            Gõ mã hoặc tên.
+            Kết quả được đọc từ XML
+            bằng endpoint C# mà không tải lại trang.
+        </p>
+
+    </div>
+
+
+    <div class="live-search-input-wrap">
+
+        <span class="live-search-icon">
+            🔎
+        </span>
+
+        <input id="liveQuery"
+               autocomplete="off"
+               placeholder="Ví dụ: KH001, Nguyễn Văn An, P101, Spa..." />
+
+    </div>
+
+
+    <div id="liveResults"
+         class="search-results"
+         hidden>
+    </div>
+
+
+    <div class="search-hints">
+
+        <span>
+            👤 Khách hàng
+        </span>
+
+        <span>
+            🛏️ Phòng
+        </span>
+
+        <span>
+            🛎️ Dịch vụ
+        </span>
+
+    </div>
+
+</div>
+
+
+<div class="info-strip">
+
+    <span class="info-strip-icon">
+        💡
+    </span>
+
+    <div>
+
+        <strong>
+            AJAX / Fetch API
+        </strong>
+
+        <span>
+            JavaScript gửi từ khóa tới
+            <code>/Search/Live</code>,
+            C# đọc XML và trả kết quả JSON.
+        </span>
+
+    </div>
+
+</div>
+
+
+@section Scripts
+{
+    <script>
+
+        const q =
+            document.getElementById("liveQuery");
+
+        const box =
+            document.getElementById("liveResults");
+
+        let timer;
+
+
+        q.addEventListener("input", () => {
+
+            clearTimeout(timer);
+
+            timer = setTimeout(async () => {
+
+                const value = q.value.trim();
+
+                if (!value) {
+
+                    box.hidden = true;
+                    box.innerHTML = "";
+
+                    return;
+                }
+
+                box.hidden = false;
+
+                box.innerHTML =
+                    `
+                            <div class="search-loading">
+                                Đang tìm kiếm...
+                            </div>
+                            `;
+
+                try {
+
+                    const res =
+                        await fetch(
+                            "/Search/Live?q="
+                            + encodeURIComponent(value)
+                        );
+
+                    const data =
+                        await res.json();
+
+                    box.innerHTML =
+                        data.length
+                            ? data.map(x => `
+                                        <div class="search-item">
+
+                                            <div class="search-item-main">
+
+                                                <span class="search-type">
+                                                    ${escapeHtml(x.type)}
+                                                </span>
+
+                                                <span class="search-code">
+                                                    ${escapeHtml(x.code)}
+                                                </span>
+
+                                                <strong>
+                                                    ${escapeHtml(x.title)}
+                                                </strong>
+
+                                            </div>
+
+                                            <span class="search-detail">
+                                                ${escapeHtml(x.detail)}
+                                            </span>
+
+                                        </div>
+                                      `).join("")
+                            : `
+                                        <div class="empty-search">
+                                            <span>🔎</span>
+                                            Không tìm thấy kết quả phù hợp
+                                        </div>
+                                      `;
+
+                }
+                catch {
+
+                    box.innerHTML =
+                        `
+                                <div class="empty-search">
+                                    Không thể tải kết quả tìm kiếm.
+                                </div>
+                                `;
+                }
+
+            }, 220);
+
+        });
+
+
+        function escapeHtml(v) {
+
+            return (v || "")
+                .replace(
+                    /[&<>'"]/g,
+                    c => ({
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        "'": "&#39;",
+                        '"': "&quot;"
+                    }[c])
+                );
+        }
+
+    </script>
+}

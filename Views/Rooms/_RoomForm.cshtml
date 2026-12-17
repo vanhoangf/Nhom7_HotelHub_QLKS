@@ -1,0 +1,175 @@
+@model RoomXmlModel
+
+@{
+    var isEdit =
+        ViewContext.RouteData.Values["action"]?.ToString()
+        == "Edit";
+}
+
+<form method="post"
+      class="editor-card">
+
+    <div class="editor-header">
+
+        <div class="editor-icon">
+            🛏️
+        </div>
+
+        <div>
+
+            <h2>
+                @(isEdit
+                    ? "Thông tin phòng"
+                    : "Phòng mới")
+            </h2>
+
+            <p>
+                Cập nhật dữ liệu trong file phong.xml.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div asp-validation-summary="ModelOnly"
+         class="validation-summary">
+    </div>
+
+
+    <div class="form-grid">
+
+        <div class="field">
+
+            <label asp-for="MaPhong">
+                Mã phòng
+            </label>
+
+            @if (isEdit)
+            {
+                <input asp-for="MaPhong"
+                       readonly
+                       class="readonly-input" />
+            }
+            else
+            {
+                <input asp-for="MaPhong"
+                       placeholder="Ví dụ: P101" />
+            }
+
+            <span asp-validation-for="MaPhong"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field">
+
+            <label asp-for="TenPhong">
+                Tên phòng
+            </label>
+
+            <input asp-for="TenPhong"
+                   placeholder="Ví dụ: Phòng 101" />
+
+            <span asp-validation-for="TenPhong"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field">
+
+            <label asp-for="LoaiPhong">
+                Loại phòng
+            </label>
+
+            <select asp-for="LoaiPhong">
+
+                <option value="Standard">
+                    Standard
+                </option>
+
+                <option value="Deluxe">
+                    Deluxe
+                </option>
+
+                <option value="Suite">
+                    Suite
+                </option>
+
+            </select>
+
+            <span asp-validation-for="LoaiPhong"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field">
+
+            <label asp-for="GiaPhong">
+                Giá phòng
+            </label>
+
+            <input asp-for="GiaPhong"
+                   type="number"
+                   min="0"
+                   placeholder="500000" />
+
+            <span asp-validation-for="GiaPhong"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+
+        <div class="field full">
+
+            <label asp-for="TrangThai">
+                Trạng thái
+            </label>
+
+            <select asp-for="TrangThai">
+
+                <option value="Trống">
+                    Trống
+                </option>
+
+                <option value="Đang sử dụng">
+                    Đang sử dụng
+                </option>
+
+                <option value="Bảo trì">
+                    Bảo trì
+                </option>
+
+            </select>
+
+            <span asp-validation-for="TrangThai"
+                  class="field-validation">
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-footer">
+
+        <a class="btn btn-light"
+           asp-action="Index">
+            ← Quay lại
+        </a>
+
+        <button type="submit"
+                class="btn btn-primary">
+            💾 Lưu dữ liệu
+        </button>
+
+    </div>
+
+</form>

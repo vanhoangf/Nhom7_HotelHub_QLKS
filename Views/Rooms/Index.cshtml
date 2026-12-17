@@ -1,0 +1,228 @@
+@model List<RoomXmlModel>
+
+@{
+    ViewData["Title"] = "Phòng XML";
+    var types = ViewBag.Types as List<string> ?? new();
+    string currentType = ViewBag.Type ?? "All";
+    var isAdmin = string.Equals(Context.Session.GetString("Role"), AppRoles.Admin, StringComparison.OrdinalIgnoreCase);
+}
+
+<div class="page-header">
+    <div>
+        <h1>Quản lý phòng</h1>
+        <p>
+            Find · Filter · Next · Previous
+            @if (isAdmin)
+            {
+                <span> · Sort · Insert · Update · Delete</span>
+            }
+            else
+            {
+                <span> · Lễ tân đang ở chế độ chỉ xem dữ liệu phòng.</span>
+            }
+        </p>
+    </div>
+
+    @if (isAdmin)
+    {
+        <a class="btn btn-primary" asp-action="Create">+ Thêm phòng</a>
+    }
+    else
+    {
+        <span class="permission-chip">👁 Chế độ chỉ xem</span>
+    }
+</div>
+
+<div class="filter-panel">
+    <form method="get" class="filter-form">
+        <div class="field filter-grow">
+            <label>Tìm mã / tên phòng</label>
+            <input name="q"
+                   value="@ViewBag.Query"
+                   placeholder="Ví dụ: P101..." />
+        </div>
+
+        <div class="field">
+            <label>Loại phòng</label>
+            <select name="type">
+                @if (currentType == "All")
+                {
+                    <option value="All" selected>Tất cả</option>
+                }
+                else
+                {
+                    <option value="All">Tất cả</option>
+                }
+
+                @foreach (var t in types)
+                {
+                    if (currentType == t)
+                    {
+                        <option value="@t" selected>@t</option>
+                    }
+                    else
+                    {
+                        <option value="@t">@t</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="filter-actions">
+            <button class="btn btn-primary">🔎 Tìm / Lọc</button>
+            <a class="btn btn-light" asp-action="Index">Làm mới</a>
+        </div>
+    </form>
+
+    @if (isAdmin)
+    {
+        <form method="post" asp-action="Sort" class="sort-action">
+            <button class="btn btn-dark">↕ Sắp xếp theo mã phòng</button>
+        </form>
+    }
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <div>
+            <h2>Danh sách phòng</h2>
+            <p>
+                Hiện có <strong>@Model.Count</strong> phòng ·
+                Quyền hiện tại: <strong>@AppRoles.DisplayName(Context.Session.GetString("Role"))</strong>
+            </p>
+        </div>
+
+        <span class="data-source-badge">📄 phong.xml</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table" id="roomTable">
+            <thead>
+                <tr>
+                    <th>Mã phòng</th>
+                    <th>Tên phòng</th>
+                    <th>Loại</th>
+                    <th>Giá phòng</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr data-code="@x.MaPhong"
+                        data-name="@x.TenPhong"
+                        data-type="@x.LoaiPhong"
+                        data-price="@x.GiaPhong"
+                        data-status="@x.TrangThai">
+                        <td><span class="code-badge">@x.MaPhong</span></td>
+                        <td><strong>@x.TenPhong</strong></td>
+                        <td>@x.LoaiPhong</td>
+                        <td class="money">@x.GiaPhong.ToString("N0") đ</td>
+                        <td><span class="status-badge">@x.TrangThai</span></td>
+                        <td>
+                            @if (isAdmin)
+                            {
+                                <div class="table-actions">
+                                    <a class="btn btn-small btn-light"
+                                       asp-action="Edit"
+                                       asp-route-id="@x.MaPhong">
+                                        ✏️ Sửa
+                                    </a>
+
+                                    <form method="post"
+                                          asp-action="Delete"
+                                          asp-route-id="@x.MaPhong">
+                                        <button class="btn btn-small btn-danger"
+                                                data-confirm="Xóa phòng @x.MaPhong?">
+                                            🗑 Xóa
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="permission-label">Chỉ xem</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (Model.Count > 0)
+{
+    <div class="navigator-card">
+        <div class="navigator-header">
+            <div>
+                <span class="section-kicker">NAVIGATION</span>
+                <h2>Duyệt phòng</h2>
+                <p>Xem lần lượt dữ liệu bằng Previous / Next.</p>
+            </div>
+            <span class="navigator-icon">🛏️</span>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Mã phòng</label>
+                <input id="navCode" readonly />
+            </div>
+            <div class="field">
+                <label>Tên phòng</label>
+                <input id="navName" readonly />
+            </div>
+            <div class="field">
+                <label>Loại phòng</label>
+                <input id="navType" readonly />
+            </div>
+            <div class="field">
+                <label>Giá phòng</label>
+                <input id="navPrice" readonly />
+            </div>
+            <div class="field full">
+                <label>Trạng thái</label>
+                <input id="navStatus" readonly />
+            </div>
+        </div>
+
+        <div class="navigator-actions">
+            <button class="btn btn-light" type="button" id="btnPrev">← Previous</button>
+            <button class="btn btn-primary" type="button" id="btnNext">Next →</button>
+        </div>
+    </div>
+}
+
+@section Scripts
+{
+    @if (Model.Count > 0)
+    {
+        <script>
+            const rows = [...document.querySelectorAll("#roomTable tbody tr")];
+            let current = 0;
+
+            function showRoom() {
+                const r = rows[current].dataset;
+                document.getElementById("navCode").value = r.code;
+                document.getElementById("navName").value = r.name;
+                document.getElementById("navType").value = r.type;
+                document.getElementById("navPrice").value = Number(r.price).toLocaleString("vi-VN") + " đ";
+                document.getElementById("navStatus").value = r.status;
+            }
+
+            document.getElementById("btnNext").onclick = () => {
+                current = (current + 1) % rows.length;
+                showRoom();
+            };
+
+            document.getElementById("btnPrev").onclick = () => {
+                current = (current - 1 + rows.length) % rows.length;
+                showRoom();
+            };
+
+            showRoom();
+        </script>
+    }
+}

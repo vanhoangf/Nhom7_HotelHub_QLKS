@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BaoCaoPhong NgayXuat="24/11/2026 11:59" DonVi="HotelHub XML - Quản lý khách sạn">
+  <Phong MaPhong="P101">
+    <TenPhong>Phòng 101</TenPhong>
+    <LoaiPhong>Standard</LoaiPhong>
+    <DanhSachDatPhong>
+      <DatPhong MaDatPhong="DP002">
+        <KhachHang>Trần Thị Bình</KhachHang>
+        <NgayNhan>18/11/2026</NgayNhan>
+        <NgayTra>20/11/2026</NgayTra>
+        <SoDem>2</SoDem>
+        <TienPhong>1100000</TienPhong>
+        <TienDichVu>200000</TienDichVu>
+        <ThanhTien>1300000</ThanhTien>
+      </DatPhong>
+    </DanhSachDatPhong>
+    <TongDoanhThuPhong>1300000</TongDoanhThuPhong>
+  </Phong>
+  <Phong MaPhong="P102">
+    <TenPhong>Phòng 102</TenPhong>
+    <LoaiPhong>Standard</LoaiPhong>
+    <DanhSachDatPhong>
+      <DatPhong MaDatPhong="DP004">
+        <KhachHang>Phạm Ngọc Dung</KhachHang>
+        <NgayNhan>25/11/2026</NgayNhan>
+        <NgayTra>27/11/2026</NgayTra>
+        <SoDem>2</SoDem>
+        <TienPhong>1100000</TienPhong>
+        <TienDichVu>0</TienDichVu>
+        <ThanhTien>1100000</ThanhTien>
+      </DatPhong>
+    </DanhSachDatPhong>
+    <TongDoanhThuPhong>1100000</TongDoanhThuPhong>
+  </Phong>
+  <Phong MaPhong="P201">
+    <TenPhong>Phòng 201</TenPhong>
+    <LoaiPhong>Deluxe</LoaiPhong>
+    <DanhSachDatPhong>
+      <DatPhong MaDatPhong="DP001">
+        <KhachHang>Nguyễn Văn An</KhachHang>
+        <NgayNhan>15/11/2026</NgayNhan>
+        <NgayTra>17/11/2026</NgayTra>
+        <SoDem>2</SoDem>
+        <TienPhong>1800000</TienPhong>
+        <TienDichVu>590000</TienDichVu>
+        <ThanhTien>2390000</ThanhTien>
+      </DatPhong>
+    </DanhSachDatPhong>
+    <TongDoanhThuPhong>2390000</TongDoanhThuPhong>
+  </Phong>
+  <Phong MaPhong="P301">
+    <TenPhong>Phòng 301</TenPhong>
+    <LoaiPhong>Suite</LoaiPhong>
+    <DanhSachDatPhong>
+      <DatPhong MaDatPhong="DP003">
+        <KhachHang>Lê Minh Cường</KhachHang>
+        <NgayNhan>21/11/2026</NgayNhan>
+        <NgayTra>24/11/2026</NgayTra>
+        <SoDem>3</SoDem>
+        <TienPhong>3600000</TienPhong>
+        <TienDichVu>1300000</TienDichVu>
+        <ThanhTien>4900000</ThanhTien>
+      </DatPhong>
+    </DanhSachDatPhong>
+    <TongDoanhThuPhong>4900000</TongDoanhThuPhong>
+  </Phong>
+</BaoCaoPhong>

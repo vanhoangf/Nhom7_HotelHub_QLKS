@@ -1,0 +1,27 @@
+@model RoomXmlModel
+
+@{
+    ViewData["Title"] = "Thêm phòng";
+}
+
+<div class="page-header">
+
+    <div>
+
+        <span class="page-kicker">
+            PHÒNG XML
+        </span>
+
+        <h1>Thêm phòng mới</h1>
+
+        <p>
+            Thêm node phòng mới
+            vào file phong.xml.
+        </p>
+
+    </div>
+
+</div>
+
+<partial name="_RoomForm"
+         model="Model" />

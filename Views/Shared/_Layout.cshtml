@@ -1,0 +1,153 @@
+@{
+    var fullName = Context.Session.GetString("FullName");
+    var role = Context.Session.GetString("Role");
+    var isAdmin = string.Equals(role, AppRoles.Admin, StringComparison.OrdinalIgnoreCase);
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - HotelHub</title>
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand"
+               asp-controller="Home"
+               asp-action="Index">
+                <span class="brand-logo">🏨</span>
+                <span class="brand-text">HotelHub</span>
+            </a>
+
+            <button class="mobile-menu-button"
+                    type="button"
+                    id="mobileMenuButton"
+                    aria-label="Mở menu">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <a class="@(controller == "Home" ? "active" : "")"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Dashboard
+                </a>
+
+                <a class="@(controller == "Customers" ? "active" : "")"
+                   asp-controller="Customers"
+                   asp-action="Index">
+                    Khách hàng
+                </a>
+
+                <a class="@(controller == "Rooms" ? "active" : "")"
+                   asp-controller="Rooms"
+                   asp-action="Index">
+                    Phòng
+                </a>
+
+                <a class="@(controller == "Bookings" ? "active" : "")"
+                   asp-controller="Bookings"
+                   asp-action="Index">
+                    Đặt phòng
+                </a>
+
+                <a class="@(controller == "Search" ? "active" : "")"
+                   asp-controller="Search"
+                   asp-action="Index">
+                    Live Search
+                </a>
+
+                @if (isAdmin)
+                {
+                    <a class="@(controller == "XmlCenter" ? "active" : "")"
+                       asp-controller="XmlCenter"
+                       asp-action="Index">
+                        XML Center
+                    </a>
+
+                    <a class="@(controller == "Reports" ? "active" : "")"
+                       asp-controller="Reports"
+                       asp-action="Index">
+                        Báo cáo
+                    </a>
+                }
+            </nav>
+
+            <div class="account-box">
+                @if (!string.IsNullOrWhiteSpace(fullName))
+                {
+                    <div class="account-avatar">
+                        @fullName.Substring(0, 1).ToUpper()
+                    </div>
+
+                    <div class="account-info">
+                        <span class="account-name">@fullName</span>
+                        <span class="role-badge @(isAdmin ? "role-admin" : "role-reception")">
+                            @AppRoles.DisplayName(role)
+                        </span>
+                        <a asp-controller="Account"
+                           asp-action="Logout">
+                            Đăng xuất
+                        </a>
+                    </div>
+                }
+            </div>
+        </header>
+
+        <main class="main-content">
+            @if (TempData["Message"] is string message)
+            {
+                <div class="alert alert-success">
+                    <span class="alert-icon">✓</span>
+                    <span>@message</span>
+                </div>
+            }
+
+            @if (TempData["Error"] is string error)
+            {
+                <div class="alert alert-danger">
+                    <span class="alert-icon">!</span>
+                    <span>@error</span>
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+
+        <footer class="site-footer">
+            <div>
+                <strong>HotelHub</strong>
+                <span>Quản lý khách sạn trên nền tảng XML</span>
+            </div>
+
+            <div class="footer-tech">
+                ASP.NET Core MVC .NET 10 · XML · LINQ · XSLT · SQL Server · MySQL
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    <script>
+        const mobileMenuButton = document.getElementById("mobileMenuButton");
+        const mainNav = document.getElementById("mainNav");
+
+        if (mobileMenuButton && mainNav) {
+            mobileMenuButton.addEventListener("click", () => {
+                mainNav.classList.toggle("open");
+            });
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

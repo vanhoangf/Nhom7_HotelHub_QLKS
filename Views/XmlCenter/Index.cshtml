@@ -1,0 +1,377 @@
+@model XmlCenterViewModel
+
+@{
+    ViewData["Title"] = "XML Center";
+
+    var entities = new[]
+    {
+        "KhachHang",
+        "Phong",
+        "DichVu",
+        "DatPhong"
+    };
+}
+
+<div class="page-header">
+
+    <div>
+        <h1>XML Center</h1>
+
+        <p>
+            Trung tâm chuyển đổi và đồng bộ
+            SQL Server ⇄ XML ⇄ HTML / MySQL.
+        </p>
+
+    </div>
+
+</div>
+
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-danger">
+
+        <span class="alert-icon">
+            !
+        </span>
+
+        <span>
+            @Model.Error
+        </span>
+
+    </div>
+}
+
+
+<div class="xml-center-flow">
+
+    <div class="xml-center-node">
+
+        <span class="xml-center-icon">
+            🗄️
+        </span>
+
+        <strong>
+            SQL Server
+        </strong>
+
+        <small>
+            HotelHubDB
+        </small>
+
+    </div>
+
+
+    <div class="xml-center-arrow">
+        ⇄
+    </div>
+
+
+    <div class="xml-center-node cream">
+
+        <span class="xml-center-icon">
+            📄
+        </span>
+
+        <strong>
+            XML
+        </strong>
+
+        <small>
+            Data/*.xml
+        </small>
+
+    </div>
+
+
+    <div class="xml-center-arrow">
+        ⇄
+    </div>
+
+
+    <div class="xml-center-node">
+
+        <span class="xml-center-icon">
+            🌐
+        </span>
+
+        <strong>
+            HTML / MySQL
+        </strong>
+
+        <small>
+            XElement / Sync
+        </small>
+
+    </div>
+
+</div>
+
+
+<section class="workspace-card">
+
+    <div class="workspace-header">
+
+        <div>
+
+            <span class="section-kicker">
+                SQL SERVER → XML
+            </span>
+
+            <h2>
+                Xem trước và xuất dữ liệu
+            </h2>
+
+            <p>
+                Chọn bảng dữ liệu cần xem
+                trước khi chuyển sang XML.
+            </p>
+
+        </div>
+
+        <span class="workspace-icon">
+            🔄
+        </span>
+
+    </div>
+
+
+    <form method="get"
+          class="filter-form">
+
+        <div class="field">
+
+            <label>
+                Chọn dữ liệu
+            </label>
+
+            <select name="entity">
+
+                @foreach (var e in entities)
+                {
+                    if (Model.Entity == e)
+                    {
+                        <option value="@e"
+                                selected>
+                            @e
+                        </option>
+                    }
+                    else
+                    {
+                        <option value="@e">
+                            @e
+                        </option>
+                    }
+                }
+
+            </select>
+
+        </div>
+
+        <div class="filter-actions">
+
+            <button class="btn btn-primary">
+                👁 Xem trước
+            </button>
+
+        </div>
+
+    </form>
+
+
+    @if (Model.Preview.Count > 0)
+    {
+        <div class="preview-title">
+
+            <strong>
+                Preview dữ liệu
+            </strong>
+
+            <span>
+                @Model.Preview.Count bản ghi
+            </span>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+
+                        @foreach (var key in Model.Preview[0].Keys)
+                        {
+                            <th>@key</th>
+                        }
+
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var row in Model.Preview)
+                    {
+                        <tr>
+
+                            @foreach (var value in row.Values)
+                            {
+                                <td>@value</td>
+                            }
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+
+    <div class="xml-action-grid">
+
+        <form method="post"
+              asp-action="Export">
+
+            <input type="hidden"
+                   name="entity"
+                   value="@Model.Entity" />
+
+            <button class="xml-action-button">
+
+                <span>📤</span>
+
+                <div>
+                    <strong>
+                        Xuất XML
+                    </strong>
+
+                    <small>
+                        @Model.Entity → XML
+                    </small>
+                </div>
+
+            </button>
+
+        </form>
+
+
+        <form method="post"
+              asp-action="Import">
+
+            <input type="hidden"
+                   name="entity"
+                   value="@Model.Entity" />
+
+            <button class="xml-action-button cream">
+
+                <span>📥</span>
+
+                <div>
+                    <strong>
+                        Import XML
+                    </strong>
+
+                    <small>
+                        XML → @Model.Entity
+                    </small>
+                </div>
+
+            </button>
+
+        </form>
+
+
+        <form method="post"
+              asp-action="ExportAll">
+
+            <button class="xml-action-button dark">
+
+                <span>📦</span>
+
+                <div>
+                    <strong>
+                        Xuất tất cả
+                    </strong>
+
+                    <small>
+                        Database → XML
+                    </small>
+                </div>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<div class="feature-grid xml-feature-grid">
+
+    <section class="feature-card">
+        <div class="feature-icon">
+            🌐
+        </div>
+
+        <h3>
+            XML → HTML
+        </h3>
+
+        <p>
+            Tạo cây HTML trực tiếp
+            bằng XElement,
+            không sử dụng XSLT.
+        </p>
+
+        <div class="vertical-actions">
+
+            <a class="btn btn-primary"
+               asp-action="ExportCustomerHtml"
+               target="_blank">
+                Khách hàng HTML
+            </a>
+
+            <a class="btn btn-light"
+               asp-action="ExportServiceHtml"
+               target="_blank">
+                Dịch vụ HTML
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="feature-card cream">
+        <div class="feature-icon">
+            🔁
+        </div>
+
+        <h3>
+            MySQL → XML → SQL Server
+        </h3>
+
+        <p>
+            Đọc bảng DichVu từ
+            HotelHubSourceDB,
+            tạo dichvu_sync.xml
+            rồi upsert sang SQL Server.
+        </p>
+
+        <form method="post"
+              asp-action="SyncMySql">
+
+            <button class="btn btn-primary">
+                🔄 Chạy đồng bộ
+            </button>
+
+        </form>
+
+    </section>
+
+</div>

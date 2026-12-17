@@ -1,0 +1,33 @@
+@using HotelHub.Infrastructure
+@{
+    ViewData["Title"] = "Không có quyền truy cập";
+    var role = Context.Session.GetString("Role");
+}
+
+<div class="error-page">
+    <div class="error-icon">!</div>
+
+    <span class="page-kicker">ACCESS DENIED</span>
+
+    <h1>Không có quyền truy cập</h1>
+
+    <p>
+        Tài khoản <strong>@Context.Session.GetString("FullName")</strong>
+        đang đăng nhập với vai trò <strong>@AppRoles.DisplayName(role)</strong>
+        và không được phép sử dụng chức năng này.
+    </p>
+
+    <div class="error-actions">
+        <a class="btn btn-primary"
+           asp-controller="Home"
+           asp-action="Index">
+            🏠 Về Dashboard
+        </a>
+
+        <button class="btn btn-light"
+                type="button"
+                onclick="history.back()">
+            ← Quay lại
+        </button>
+    </div>
+</div>
